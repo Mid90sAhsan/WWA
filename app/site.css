@@ -861,6 +861,10 @@ h3,
   color: var(--ink-soft);
 }
 
+.dateline {
+  font-size: 0.9em;
+}
+
 .notfound {
   min-height: 70svh;
   display: grid;

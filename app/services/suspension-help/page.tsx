@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: path },
   openGraph: {
+    type: "website",
     title: "Get your suspended Google profile back",
     description,
     url: path,

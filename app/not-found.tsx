@@ -4,7 +4,11 @@ import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "Page not found",
+  description: "This page doesn’t exist. The rest of the site is still here.",
   robots: { index: false, follow: true },
+  // Don't inherit the home page's og:url and title.
+  openGraph: null,
+  twitter: null,
 };
 
 export default function NotFound() {

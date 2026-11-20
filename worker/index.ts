@@ -38,15 +38,32 @@ export default {
           : Response.json({ ok: false }, { status: 405, headers: { Allow: "POST" } })
         : url.pathname === "/api/notes" || url.pathname.startsWith("/api/notes/")
           ? await handleNotesApi(request, env, url.pathname)
-          : await env.ASSETS.fetch(request);
+          : await assetOrPermanentRedirect(request, env);
 
-    return withHeaders(response, url.pathname);
+    return withHeaders(response, url, isLocal);
   },
 };
 
-function withHeaders(response: Response, pathname: string) {
+// The asset server redirects /notes -> /notes/ and /x/index.html -> /x/
+// with a 307. Those moves are permanent, so tell crawlers with a 301.
+async function assetOrPermanentRedirect(request: Request, env: Env) {
+  const response = await env.ASSETS.fetch(request);
+  const location = response.headers.get("Location");
+  if ((response.status === 307 || response.status === 302) && location) {
+    return new Response(null, { status: 301, headers: { Location: location } });
+  }
+  return response;
+}
+
+function withHeaders(response: Response, url: URL, isLocal: boolean) {
+  const { pathname } = url;
   const out = new Response(response.body, response);
   for (const [key, value] of Object.entries(SECURITY_HEADERS)) out.headers.set(key, value);
+  // Keep preview hosts (*.workers.dev) and Next's navigation payloads
+  // (index.txt) out of search results; only the live HTML should rank.
+  if ((url.hostname !== CANONICAL_HOST && !isLocal) || (pathname.endsWith(".txt") && pathname !== "/robots.txt")) {
+    out.headers.set("X-Robots-Tag", "noindex");
+  }
   if (pathname.startsWith("/_next/static/")) {
     out.headers.set("Cache-Control", "public, max-age=31536000, immutable");
   } else if (pathname.startsWith("/images/")) {

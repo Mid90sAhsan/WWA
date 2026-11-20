@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const notes = getAllNotes().map((note) => ({
     url: `${site.url}/notes/${note.slug}/`,
-    lastModified: note.date,
+    lastModified: note.updated,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

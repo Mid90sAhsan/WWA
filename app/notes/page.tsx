@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/notes/", ...feedAlternates },
   openGraph: {
+    type: "website",
     title: "Local SEO & Google Maps Notes",
     description,
     url: "/notes/",

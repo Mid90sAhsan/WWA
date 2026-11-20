@@ -3,10 +3,26 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/lib/site";
 
+const description = `How ${site.name} handles analytics, audit requests and email.`;
+
 export const metadata: Metadata = {
   title: "Privacy",
-  description: `How ${site.name} handles analytics, audit requests and email.`,
+  description,
   alternates: { canonical: "/privacy/" },
+  openGraph: {
+    type: "website",
+    title: `Privacy — ${site.name}`,
+    description,
+    url: "/privacy/",
+    siteName: site.name,
+    images: [{ url: site.image, width: 512, height: 512, alt: site.person }],
+  },
+  twitter: {
+    card: "summary",
+    title: `Privacy — ${site.name}`,
+    description,
+    images: [site.image],
+  },
 };
 
 export default function PrivacyPage() {

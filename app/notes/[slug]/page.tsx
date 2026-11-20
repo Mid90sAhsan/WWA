@@ -11,6 +11,16 @@ import { feedAlternates, site } from "@/lib/site";
 
 type Params = { slug: string };
 
+// "2026-11-02" -> "November 2, 2026", read as UTC so the day never shifts.
+function formatDate(day: string) {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 export function generateStaticParams() {
   return getNoteSlugs().map((slug) => ({ slug }));
 }
@@ -70,16 +80,16 @@ export default async function NotePage({
               image: `${site.url}/notes/${note.slug}/opengraph-image`,
               datePublished: note.date,
               dateModified: note.updated,
+              // Same @id as the Person on the home page, so every note
+              // resolves to one author entity.
               author: {
                 "@type": "Person",
+                "@id": `${site.url}/#ahsan`,
                 name: site.person,
                 url: `${site.url}/`,
+                sameAs: [`https://x.com/${site.twitter}`],
               },
-              publisher: {
-                "@type": "Person",
-                name: site.person,
-                url: `${site.url}/`,
-              },
+              publisher: { "@id": `${site.url}/#ahsan` },
               mainEntityOfPage: `${site.url}/notes/${note.slug}/`,
               inLanguage: "en",
             },
@@ -97,7 +107,19 @@ export default async function NotePage({
           <div>
             <p className="kicker">{note.kicker}</p>
             <h1>{note.title}</h1>
-            <p className="byline">{note.byline}</p>
+            <p className="byline">
+              {note.byline}
+              <br />
+              <span className="dateline">
+                Published <time dateTime={note.date}>{formatDate(note.date)}</time>
+                {note.updated !== note.date && (
+                  <>
+                    {" · "}Updated{" "}
+                    <time dateTime={note.updated}>{formatDate(note.updated)}</time>
+                  </>
+                )}
+              </span>
+            </p>
           </div>
         </header>
         <article className="article">
