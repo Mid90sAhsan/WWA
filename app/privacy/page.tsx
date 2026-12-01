@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/lib/site";
 
-const description = `How ${site.name} handles analytics, audit requests and email.`;
+const description = `How ${site.name} handles Google Analytics, audit and suspension review requests, and email, and how to see or delete your data.`;
 
 export const metadata: Metadata = {
   title: "Privacy",

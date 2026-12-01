@@ -7,7 +7,7 @@ export const site = {
   image: "/images/ahsan.jpg",
   // Paste a Cal.com / Calendly link here to show a "Pick a time" button in the booking section.
   bookingUrl: "",
-  title: "Websites & Local SEO for Local Businesses (US & Canada) — Ahsan",
+  title: "Websites & Local SEO for US & Canada Businesses — Ahsan",
   description:
     "Fast websites, Google Business Profile fixes and local SEO that help local businesses in the US and Canada get found on Google. Free 15-minute site audit.",
 } as const;

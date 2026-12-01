@@ -33,8 +33,11 @@ export async function generateMetadata({
   const { slug } = await params;
   if (!getNoteSlugs().includes(slug)) return {};
   const note = getNote(slug);
+  // Add the " — Work with Ahsan" suffix only when the whole title still fits
+  // in about 60 characters; otherwise the keyword part gets cut off in results.
+  const fitsWithBrand = `${note.seoTitle} — ${site.name}`.length <= 60;
   return {
-    title: note.seoTitle,
+    title: fitsWithBrand ? note.seoTitle : { absolute: note.seoTitle },
     description: note.description,
     alternates: { canonical: `/notes/${note.slug}/`, ...feedAlternates },
     openGraph: {
